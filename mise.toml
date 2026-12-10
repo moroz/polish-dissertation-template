@@ -1,0 +1,49 @@
+[tools]
+powershell = "latest"
+typst = "latest"
+uv = "latest"
+
+[env]
+TYPST_FONT_PATHS = "src/layout/fonts"
+
+[tasks.fonts]
+description = "Download the Noto Serif CJK fonts (once; checked by SHA-256)"
+run = "uv run --no-project scripts/layout/fetch-fonts.py"
+
+[tasks.build]
+description = "Compile the dissertation to PDF"
+depends = ["fonts"]
+sources = ["dissertation.toml", "src/**/*"]
+outputs = ["out/dissertation.pdf"]
+run = "typst compile --root . src/main.typ out/dissertation.pdf"
+
+[tasks.watch]
+description = "Recompile the PDF automatically on every save"
+depends = ["fonts"]
+run = "typst watch --root . src/main.typ out/dissertation.pdf"
+
+[tasks.pages]
+description = "Render pages to PNG for visual layout inspection"
+depends = ["fonts"]
+shell = "pwsh -NoProfile -Command"
+run = """
+if (Test-Path out/pages) {
+  Remove-Item -Recurse -Force out/pages
+}
+New-Item -ItemType Directory -Force out/pages | Out-Null
+typst compile --root . --format png --ppi 144 `
+  src/main.typ 'out/pages/page-{p}.png'
+"""
+
+[tasks.clean]
+description = "Remove compiled output while keeping out/.keep"
+shell = "pwsh -NoProfile -Command"
+run = """
+Get-ChildItem out -Force |
+  Where-Object Name -ne '.keep' |
+  Remove-Item -Recurse -Force
+"""
+
+[tasks.index-report]
+description = "Show how the index patterns match the chapters (read-only)"
+run = "uv run --no-project scripts/chapters/index-report.py"

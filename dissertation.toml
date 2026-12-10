@@ -1,0 +1,24 @@
+# A "\n" in a title is a line break on the title page.
+title = "Narodziny legendy.\nSutra Platformy Szóstego Patriarchy Chan"
+title_en = "The Birth of a Legend.\nThe Platform Sutra of the Sixth Patriarch of Chan"
+# Printed on the title page as "<type> napisana pod kierunkiem".
+type = "Praca licencjacka"
+lang = "pl"
+region = "PL"
+# Only the year is printed, after the city.
+date = "2016"
+
+[author]
+name = "Karol Moroz"
+student_id = "386956"
+
+[institution]
+name = "Uniwersytet im. Adama Mickiewicza"
+faculty = "Wydział Neofilologii"
+department = "Katedra Orientalistyki"
+program = "filologia, specjalność sinologia"
+city = "Poznań"
+
+[supervision]
+# In the genitive, as it follows "pod kierunkiem".
+supervisor = "dr Marii Kurpaskiej"

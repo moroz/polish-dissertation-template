@@ -1,0 +1,168 @@
+# Index patterns.
+#
+# Every `pattern` is a regular expression (Rust syntax, as Typst uses) that is
+# matched against the text of the chapters. Each match puts `entry` in the
+# index with the page it is on. Matching is case-sensitive: write `[Ss]utra`
+# to catch both cases. Hints:
+#   - `.` stands for any one letter, handy for Polish inflection: `Hongren.`;
+#   - `(a|ze|y)` lists alternatives: `Sutr(a|ze|y|ę) Platformy`;
+#   - `\b` is a word boundary: `Faru\b` does not match `Farum`;
+#   - a space also matches a non-breaking space (`~`);
+#   - write a literal parenthesis as `[(]` or `[)]`.
+# Optional keys:
+#   entry = how the term is printed (default: the pattern itself);
+#   see   = print "zob. <see>" instead of page numbers;
+#   sort  = sort key, when the entry should not sort as spelled.
+# Strings in single quotes are literal, so backslashes need no doubling.
+# For a one-off entry write `#idx("term")` in the chapter instead.
+
+term = [
+  # Osoby
+  { pattern = 'Huineng(\b|a|owi)', entry = 'Dajian Huineng 大鑒惠能' },
+  { pattern = 'Shenhui', entry = 'Heze Shenhui 荷澤神會' },
+  { pattern = 'Shenxiu', entry = 'Yuquan Shenxiu 玉泉神秀' },
+  { pattern = 'Faru\b', entry = 'Faru 法如' },
+  { pattern = 'Bodhidharm.', entry = 'Bodhidharma' },
+  { pattern = 'Huike', entry = 'Dazu Huike 大祖慧可' },
+  { pattern = 'Sengcan.', entry = 'Jianzhi Sengcan 鑑智僧璨' },
+  { pattern = 'Daoxin.', entry = 'Dayi Daoxin 大醫道信' },
+  { pattern = 'Hongren.', entry = 'Daman Hongren 大滿弘忍' },
+  { pattern = 'Daoyi', entry = 'Mazu Daoyi 馬祖道一' },
+  { pattern = 'Puji\b', entry = 'Songshan Puji 嵩山普寂' },
+  { pattern = 'Yifu\b', entry = 'Dazhi Yifu 大智義福' },
+  { pattern = 'Xingsi', entry = 'Qingyuan Xingsi 青原行思' },
+  { pattern = 'Xiqian', entry = 'Shitou Xiqian 石頭希遷' },
+  { pattern = 'Huairang.', entry = 'Nanyue Huairang 南嶽懷讓' },
+  { pattern = 'Yixuan', entry = 'Linji Yixuan 臨濟義玄' },
+  { pattern = 'Huaihai', entry = 'Baizhang Huaihai 百丈懷海' },
+  { pattern = 'Puyuan', entry = 'Nanquan Puyuan 南泉普願' },
+  { pattern = 'Chongyuan', entry = 'Chongyuan 崇遠' },
+  { pattern = 'Yinzong', entry = 'Yinzong 印宗' },
+  { pattern = 'Zongmi', entry = 'Guifeng Zongmi 圭峰宗密' },
+  { pattern = 'Chuyuan', entry = 'Shishuang Chuyuan 石霜楚圓' },
+  { pattern = 'Fanghui', entry = 'Yangqi Fanghui 楊岐方會' },
+  { pattern = 'Huinan', entry = 'Huanglong Huinan 黃龍慧南' },
+  { pattern = 'Myōan Esai', entry = 'Myōan Esai 明菴栄西' },
+  { pattern = 'Huangbo Xiyun', entry = 'Huangbo Xiyun 黃檗希運' },
+  { pattern = 'Xishan Dadian', entry = 'Xishan Dadian 西山大顛' },
+  { pattern = 'Tianhuang Daowu', entry = 'Tianhuang Daowu 天皇道悟' },
+  { pattern = 'Yaoshan Weiyan', entry = 'Yaoshan Weiyan 藥山惟儼' },
+  { pattern = 'Caoshan Benji', entry = 'Caoshan Benji 曹山本寂' },
+  { pattern = 'Hongzhi Zhengjue', entry = 'Hongzhi Zhengjue 宏智正覺' },
+  { pattern = 'Song Ding', entry = 'Song Ding 宋鼎' },
+
+  # Buddyzm
+  { pattern = 'Amitābh.', entry = 'Budda Amitābha 阿彌陀佛' },
+  { pattern = 'Mahajan.', entry = 'Buddyzm Mahajany 大乘佛教' },
+  { pattern = 'Siakjamuni(\b|ego)', entry = 'Budda Siakjamuni' },
+  { pattern = 'Gautama', entry = 'Siddhārta Gautama', see = 'Budda Siakjamuni' },
+  { pattern = 'Śrawasti' },
+
+  # Prowincje
+  { pattern = 'Gansu', entry = 'prowincja Gansu 甘肅省' },
+  { pattern = 'Henan', entry = 'prowincja Henan 河南省' },
+  { pattern = 'Jiangxi', entry = 'prowincja Jiangxi 江西省' },
+  { pattern = 'Shaanxi', entry = 'prowincja Shaanxi 陝西省' },
+  { pattern = 'Shanxi', entry = 'prowincja Shanxi 山西省' },
+
+  # Teksty
+  { pattern = 'Księ(ga|dze) przekazu lampy z okresu Jingde', entry = 'Księga przekazu lampy z okresu Jingde 景德傳燈錄' },
+  { pattern = 'Zapisy o klasztorach w Luoyangu', entry = 'Zapisy o klasztorach w Luoyangu 洛陽伽藍記' },
+  { pattern = 'Kontynuowan(e|ych) biografi(e|ach) wybitnych mnichów', entry = 'Kontynuowane biografie wybitnych mnichów 續高僧傳' },
+  { pattern = 'Nanzong ding shifei lun', entry = 'Putidamo Nanzong ding shifei lun 菩提達摩南宗定是非論' },
+  { pattern = 'Annały przekazu skarbu Dharmy', entry = 'Annały przekazu skarbu Dharmy 傳法寶記' },
+  { pattern = 'Biografi(e|ach|i) wybitnych mnichów Song', entry = 'Biografie wybitnych mnichów Song 宋高僧傳' },
+  { pattern = 'Lidai fabao ji', entry = 'Lidai fabao ji 歷代法寶記' },
+
+  # Szkoły i tradycje
+  { pattern = 'chan\b', entry = 'chan' },
+  { pattern = 'zen\b', entry = 'zen' },
+  { pattern = 'Szko.. Czystej Krainy', entry = 'Szkoła Czystej Krainy, amidyzm' },
+  { pattern = 'szko.. Linji', entry = 'szkoła Linji 臨濟宗' },
+  { pattern = 'szko.. Hongzhou', entry = 'szkoła Hongzhou 洪州宗' },
+  { pattern = 'Szko.. Północn(ej|.)', entry = 'Szkoła Północna' },
+  { pattern = 'Szko.. Południow(ej|.)', entry = 'Szkoła Południowa' },
+  { pattern = 'szko.. Heze', entry = 'szkoła Heze 荷澤宗' },
+  { pattern = 'Rinzai', entry = 'szkoła Rinzai' },
+  { pattern = 'Sōtō', entry = 'szkoła Sōtō' },
+
+  # Miejsca
+  { pattern = 'Dunhuang', entry = 'Dunhuang 敦煌' },
+  { pattern = 'Luoyang.', entry = 'Luoyang 洛陽' },
+  { pattern = 'Shaozhou', entry = 'Shaozhou 韶州' },
+  { pattern = 'Chang.an', entry = 'Chang’an 長安' },
+  { pattern = 'Dangyang', entry = 'Dangyang 當陽' },
+  { pattern = 'Jiangling', entry = 'Jiangling 江陵' },
+  { pattern = 'Hakata', entry = 'Hakata 博多' },
+  { pattern = 'Fukuoka', entry = 'Fukuoka 福岡' },
+  { pattern = 'Qizhou', entry = 'Qizhou 蘄州' },
+  { pattern = 'Huangmei', entry = 'powiat Huangmei 黃梅縣' },
+
+  # Pojęcia
+  { pattern = 'medytacj.', entry = 'medytacja' },
+  { pattern = 'zasług.', entry = 'zasługa' },
+  { pattern = 'mozhao chan', entry = 'mozhao chan 默照禪' },
+  { pattern = 'pol. błogosławieństw', entry = 'pole błogosławieństw 福田' },
+  { pattern = '布施', entry = 'dāna 布施' },
+  { pattern = 'prajñāsamādhi', entry = 'prajñāsamādhi 般若三昧' },
+  { pattern = 'Dharma Najwyższego Pojazdu', entry = 'Dharma Najwyższego Pojazdu 最上乘法' },
+  { pattern = 'Trz(y|ech) Klejnot(y|ów|ach)', entry = 'Trzy Klejnoty 三寶' },
+  { pattern = 'Madhjamak.', entry = 'Madhjamaka' },
+  { pattern = 'Pradżniaparamit.', entry = 'Pradżniaparamita' },
+  { pattern = 'Tathāgathagarbha' },
+  { pattern = 'trz(y|ech) ciał.? buddy', entry = 'trzy ciała buddy 三身' },
+  { pattern = 'stan prawdy', entry = 'stan prawdy 法身' },
+  { pattern = 'stan wypromieniowania', entry = 'stan wypromieniowania 應身' },
+  { pattern = 'stan radości', entry = 'stan radości 報身' },
+  { pattern = 'cztery ślubowania', entry = 'cztery ślubowania 四弘大願' },
+  { pattern = 'Schronieni(.|em)', entry = 'Schronienie 歸依' },
+
+  # Wiersze i nauki
+  { pattern = '滅罪頌', entry = 'wiersz usuwający negatywną karmę 滅罪頌' },
+  { pattern = 'bezforemn(y|ego) wiersz(\b|a)', entry = 'bezforemny wiersz 無相頌' },
+  { pattern = 'biegłość w nauczaniu i w medytacji', entry = 'biegłość w nauczaniu i w medytacji 說通及心通' },
+
+  # Sutry
+  { pattern = 'Sutr(a|ze|y|ę) Platformy', entry = 'Sutra Platformy 壇經' },
+  { pattern = 'Sutr(a|ze|y|ę) Diamentow(a|ej)', entry = 'Sutra Diamentowa 金剛經' },
+  { pattern = 'Sutr(a|ze|y|ę) Serca', entry = 'Sutra Serca 心經' },
+  { pattern = 'Sutra Siyi', entry = 'Sutra Siyi 思益經' },
+  { pattern = 'Laṅkāvatāra', entry = 'Sutra Laṅkāvatāra 楞伽經' },
+
+  # Świątynie
+  { pattern = 'Yongning Si', entry = 'Yongning Si 永寧寺' },
+  { pattern = 'Dongshan Si', entry = 'Dongshan Si 東山寺' },
+  { pattern = 'Dayun Si', entry = 'Dayun Si 大雲寺' },
+  { pattern = 'Songyue Si', entry = 'Songyue Si 嵩嶽寺' },
+  { pattern = 'Yuquan Si', entry = 'Yuquan Si 玉泉寺' },
+  { pattern = 'Shaolin Si', entry = 'Shaolin Si 少林寺' },
+  { pattern = 'Baohua Si', entry = 'Baohua Si 寶華寺' },
+  { pattern = 'Kaiyuan Si', entry = 'Kaiyuan Si 開元寺' },
+  { pattern = 'Jingju Si', entry = 'Jingju Si 淨居寺' },
+  { pattern = 'Shōfuku-ji', entry = 'Shōfuku-ji 聖福寺' },
+
+  # Postacie świeckie
+  { pattern = 'Tanlin\b', entry = 'Tanlin 曇林' },
+  { pattern = 'Hu Shi', entry = 'Hu Shi 胡適' },
+  { pattern = 'Wang Wei', entry = 'Wang Wei 王維' },
+  { pattern = 'Lu Yi', entry = 'Lu Yi 盧弈' },
+  { pattern = 'Wu Pingyi', entry = 'Wu Pingyi 武平一' },
+  { pattern = 'Liu Ke', entry = 'Liu Ke 劉軻' },
+  { pattern = 'Wei Qu', entry = 'Wei Qu 韋璩' },
+
+  # Cesarze
+  { pattern = 'Tang Gaozong(\b|.)', entry = 'Tang Gaozong 唐高宗' },
+  { pattern = 'Tang Suzong(\b|.)', entry = 'Tang Suzong 唐肅宗' },
+  { pattern = 'Tang Dezong(\b|.)', entry = 'Tang Dezong 唐德宗' },
+  { pattern = 'Tang Wuzong(\b|.)', entry = 'Tang Wuzong 唐武宗' },
+  { pattern = 'Liang Wudi', entry = 'Liang Wudi 梁武帝' },
+
+  # Góry
+  { pattern = 'gór(ze|ę|a) Song', entry = 'góra Song 嵩山' },
+  { pattern = 'gór(ze|ę|a) Heng', entry = 'góra Heng 衡山' },
+  { pattern = 'gór(ze|ę|a) Fengmu', entry = 'góra Fengmu 憑墓山' },
+  { pattern = 'gór(ze|ę|a) Gonggong', entry = 'góra Gonggong 龔公山' },
+
+  # Wydarzenia
+  { pattern = 'rebeli. An Lushana', entry = 'rebelia An Lushana' },
+]

@@ -1,0 +1,16 @@
+{
+  "protect-chapters": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content|sed_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project hooks/deny-chapters.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
