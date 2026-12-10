@@ -31,7 +31,9 @@
   // (right) pages, none on a page that opens a chapter.
   let running-head = context {
     let here-page = here().page()
-    let opens-chapter = query(heading.where(level: 1)).any(h => h.location().page() == here-page)
+    let opens-chapter = query(heading.where(level: 1)).any(h => (
+      h.location().page() == here-page
+    ))
     if opens-chapter { return }
 
     let last(sel) = {
@@ -43,7 +45,9 @@
     let chapter = last(heading.where(level: 1))
     if chapter == none { return }
     let section = last(heading.where(level: 2))
-    if section != none and section.location().page() < chapter.location().page() {
+    if (
+      section != none and section.location().page() < chapter.location().page()
+    ) {
       section = none
     }
 
@@ -59,7 +63,11 @@
     if calc.even(here-page) {
       align(left, show-heading(chapter))
     } else {
-      align(right, show-heading(if section != none { section } else { chapter }))
+      align(right, show-heading(if section != none {
+        section
+      } else {
+        chapter
+      }))
     }
     v(-0.6em)
     line(length: 100%, stroke: 0.3pt)
@@ -78,7 +86,8 @@
     justify: true,
     leading: 0.8em,
     spacing: 0.8em,
-    first-line-indent: 1.5em,
+    // Polish typography indents the first paragraph after a heading too.
+    first-line-indent: (amount: 1.5em, all: true),
   )
 
   set footnote.entry(indent: 0em)
@@ -95,19 +104,17 @@
     v(0.8em)
   }
 
-  show heading.where(level: 2): it => {
-    set par(first-line-indent: 0pt, justify: false)
-    v(1em, weak: true)
-    text(size: 14pt, weight: "bold")[#it]
-    v(0.5em, weak: true)
-  }
-
-  show heading.where(level: 3): it => {
-    set par(first-line-indent: 0pt, justify: false)
-    v(0.8em, weak: true)
-    text(size: 12pt, weight: "bold")[#it]
-    v(0.4em, weak: true)
-  }
+  // Sections: clear space above, less below, so a title binds to its text.
+  // (Spacing goes on the heading's block: `v()` inside a show rule collapses
+  // into the paragraph spacing and leaves the title cramped.)
+  show heading.where(level: 2): set block(above: 2.2em, below: 1.1em)
+  show heading.where(level: 2): set text(size: 14pt)
+  show heading.where(level: 3): set block(above: 1.8em, below: 0.9em)
+  show heading.where(level: 3): set text(size: 12pt)
+  show heading.where(level: 2).or(heading.where(level: 3)): set par(
+    first-line-indent: 0pt,
+    justify: false,
+  )
 
   // Inline and block code styling
   show raw.where(block: false): it => box(
@@ -134,8 +141,13 @@
   show figure.caption: it => text(size: 10pt, fill: luma(70), it)
 
   // Bibliography: APA, in the document language
-  set std.bibliography(style: "apa", full: true)
-  show std.bibliography: set par(first-line-indent: 0pt, hanging-indent: 1.5em, spacing: 0.9em)
+  // APA 7 from the CSL repository, with "et al." in the Polish locale
+  set std.bibliography(style: "apa.csl", full: true)
+  show std.bibliography: set par(
+    first-line-indent: 0pt,
+    hanging-indent: 1.5em,
+    spacing: 0.9em,
+  )
 
   // Table of Contents ("Spis treści" in Polish)
   {

@@ -38,11 +38,12 @@ Run project tasks from the repository root via `mise run`:
 - `mise run watch` — Recompile automatically while editing.
 - `mise run pages` — Render pages to PNG in `out/pages/`. Run and visually inspect the rendered images whenever changing typography, margins, tables, or figures.
 - `mise run clean` — Clear generated files in `out/`.
+- `mise run fmt` / `mise run fmt:check` — Format (or check) `src/main.typ` and `src/layout/` with typstyle at 80 columns. Never run typstyle on the chapters.
 - `mise run index-report` — Read-only report of how the patterns in `src/index.toml` match the chapters: hit counts, patterns that match nothing, and matches missed only because of case.
 
 ## Bibliography, Index and Chapter Commands
 
-- **Bibliography:** `src/bibliography.yml`, in Typst's Hayagriva format, printed in APA (`style: "apa"`, Polish locale) with `full: true`, so every entry is listed whether cited or not. Chapters cite with `@key[s. 12]` or `#cite(<key>, form: "prose", supplement: [s. 12])`; never type an author-year citation by hand.
+- **Bibliography:** `src/bibliography.yml`, in Typst's Hayagriva format, printed in APA via `src/layout/apa.csl` (the CSL repository's APA 7, with "et al." instead of "i in." in its Polish locale) with `full: true`, so every entry is listed whether cited or not. Chapters cite with `@key[s. 12]` or `#cite(<key>, form: "prose", supplement: [s. 12])`; never type an author-year citation by hand.
 - **Index:** every `pattern` in `src/index.toml` is a case-sensitive Rust regular expression, matched by `src/layout/index.typ` against the chapters only (not the outline, bibliography or index). One-off entries are `#idx("term")` in a chapter, which is the author's to add. After changing patterns, run `mise run index-report` and check the index pages in `out/pages/`.
 - **Commands:** `src/layout/commands.typ` defines everything chapters use beyond plain markup (`#pinyin`, `#nazwisko`, `#toponim`, `#ja`, `#ko`, `#longquote`, `#ibid`, `#verse-pair`, `#anchor`, `#pageref`, `#idx`). Change how they look there. A new command a chapter needs goes there too; the author then writes it into the chapter.
 - **Fonts:** Gentium for Latin text (bundled), Noto Serif TC → SC → JP → KR for CJK (`src/layout/fonts.typ`). If a character renders as a box, check its coverage before adding another font.

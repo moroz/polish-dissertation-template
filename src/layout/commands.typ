@@ -61,7 +61,11 @@
 ///     [Ciało jest drzewem Bodhi, \ Umysł --- jasną lustrzaną podstawą.],
 ///   )
 #let verse-pair(original, translation, columns: (40%, 60%)) = {
-  set par(first-line-indent: 0pt, justify: false, leading: 0.65em)
+  set par(first-line-indent: 0pt, justify: false, leading: 0.45em)
+  // Chinese glyphs have taller line boxes than Latin ones, so the columns
+  // would drift apart line by line. A fixed box per line for both scripts
+  // keeps every original line level with its translation.
+  set text(top-edge: 0.9em, bottom-edge: -0.3em)
   block(
     above: 1.2em,
     below: 1.2em,
@@ -83,6 +87,10 @@
 /// The page number of a label, as a link to it: `na str. #pageref(<DingHui>)`.
 #let pageref(target) = context {
   let loc = locate(target)
-  let numbering = if loc.page-numbering() == none { "1" } else { loc.page-numbering() }
+  let numbering = if loc.page-numbering() == none {
+    "1"
+  } else {
+    loc.page-numbering()
+  }
   link(loc, std.numbering(numbering, ..counter(page).at(loc)))
 }

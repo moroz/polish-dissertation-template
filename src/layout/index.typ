@@ -14,10 +14,10 @@
 /// - sort: optional sort key, when the term should not sort as spelled.
 /// - see: optional cross-reference ("zob."); the entry then lists no pages.
 #let idx(term, sort: none, see: none) = [#metadata((
-    term: term,
-    sort: sort,
-    see: see,
-  ))<index-entry>]
+  term: term,
+  sort: sort,
+  see: see,
+))<index-entry>]
 
 // --- Patterns -------------------------------------------------------------------
 
@@ -59,13 +59,48 @@
 
 // Diacritics that are not Polish letters sort as their base letter.
 #let _fold = (
-  "ā": "a", "á": "a", "à": "a", "ǎ": "a", "â": "a", "ä": "a",
-  "ē": "e", "é": "e", "è": "e", "ě": "e", "ê": "e",
-  "ī": "i", "í": "i", "ì": "i", "ǐ": "i", "î": "i",
-  "ō": "o", "ò": "o", "ǒ": "o", "ô": "o", "ö": "o",
-  "ū": "u", "ú": "u", "ù": "u", "ǔ": "u", "ü": "u", "ǖ": "u", "ǘ": "u", "ǚ": "u", "ǜ": "u",
-  "ñ": "n", "ṅ": "n", "ṇ": "n", "ṃ": "m", "ṁ": "m",
-  "ṛ": "r", "ṝ": "r", "ṣ": "s", "ṭ": "t", "ḍ": "d", "ḥ": "h", "ḷ": "l",
+  "ā": "a",
+  "á": "a",
+  "à": "a",
+  "ǎ": "a",
+  "â": "a",
+  "ä": "a",
+  "ē": "e",
+  "é": "e",
+  "è": "e",
+  "ě": "e",
+  "ê": "e",
+  "ī": "i",
+  "í": "i",
+  "ì": "i",
+  "ǐ": "i",
+  "î": "i",
+  "ō": "o",
+  "ò": "o",
+  "ǒ": "o",
+  "ô": "o",
+  "ö": "o",
+  "ū": "u",
+  "ú": "u",
+  "ù": "u",
+  "ǔ": "u",
+  "ü": "u",
+  "ǖ": "u",
+  "ǘ": "u",
+  "ǚ": "u",
+  "ǜ": "u",
+  "ñ": "n",
+  "ṅ": "n",
+  "ṇ": "n",
+  "ṃ": "m",
+  "ṁ": "m",
+  "ṛ": "r",
+  "ṝ": "r",
+  "ṣ": "s",
+  "ṭ": "t",
+  "ḍ": "d",
+  "ḥ": "h",
+  "ḷ": "l",
 )
 
 /// The letter a character sorts under, or none for a non-letter.
@@ -100,17 +135,29 @@
     for m in query(<index-entry>) {
       let v = m.value
       if v.term not in entries {
-        entries.insert(v.term, (term: v.term, sort: v.sort, see: v.see, pages: (:)))
+        entries.insert(v.term, (
+          term: v.term,
+          sort: v.sort,
+          see: v.see,
+          pages: (:),
+        ))
       }
       if v.see == none {
         let loc = m.location()
         let pg = str(loc.page())
         if pg not in entries.at(v.term).pages {
-          let fmt = if loc.page-numbering() == none { "1" } else { loc.page-numbering() }
-          entries.at(v.term).pages.insert(
-            pg,
-            link(loc, numbering(fmt, ..counter(page).at(loc))),
-          )
+          let fmt = if loc.page-numbering() == none {
+            "1"
+          } else {
+            loc.page-numbering()
+          }
+          entries
+            .at(v.term)
+            .pages
+            .insert(
+              pg,
+              link(loc, numbering(fmt, ..counter(page).at(loc))),
+            )
         }
       }
     }
@@ -119,19 +166,35 @@
       .values()
       .sorted(key: e => _sort-key(if e.sort == none { e.term } else { e.sort }))
 
-    set par(first-line-indent: 0pt, justify: false, hanging-indent: 1.2em, leading: 0.55em, spacing: 0.45em)
+    set par(
+      first-line-indent: 0pt,
+      justify: false,
+      hanging-indent: 1.2em,
+      leading: 0.55em,
+      spacing: 0.45em,
+    )
     set text(size: 10pt)
     columns(2, gutter: 1.5em, {
       let group = none
       for e in sorted {
-        let first = lower(if e.sort == none { e.term } else { e.sort }).clusters().first()
+        let first = lower(if e.sort == none { e.term } else { e.sort })
+          .clusters()
+          .first()
         let l = _letter(first)
         let g = if l == none { "–" } else { upper(l) }
         if g != group {
           group = g
-          block(above: 1.1em, below: 0.5em, sticky: true, text(weight: "bold", size: 11pt, g))
+          block(above: 1.1em, below: 0.5em, sticky: true, text(
+            weight: "bold",
+            size: 11pt,
+            g,
+          ))
         }
-        let pages = e.pages.pairs().sorted(key: p => int(p.at(0))).map(p => p.at(1))
+        let pages = e
+          .pages
+          .pairs()
+          .sorted(key: p => int(p.at(0)))
+          .map(p => p.at(1))
         par({
           e.term
           if e.see != none [, _zob._ #e.see]

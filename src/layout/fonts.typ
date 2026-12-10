@@ -7,5 +7,10 @@
 // Korean.
 
 #let latin-fonts = ("Gentium", "Libertinus Serif")
-#let cjk-fonts = ("Noto Serif TC", "Noto Serif SC", "Noto Serif JP", "Noto Serif KR")
+#let cjk-fonts = (
+  "Noto Serif TC",
+  "Noto Serif SC",
+  "Noto Serif JP",
+  "Noto Serif KR",
+)
 #let mono-fonts = ("DejaVu Sans Mono",)
