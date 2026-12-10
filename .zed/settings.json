@@ -5,6 +5,18 @@
 // fill-sentence mode would break after 。 too, and Typst prints that as a
 // space.)
 {
+  // Tinymist (the Typst language server) would otherwise compile each open
+  // file on its own, so a chapter could not see the bibliography or labels
+  // in other chapters. Pin the main document and the fonts (the root is
+  // the workspace folder; tinymist only accepts an absolute --root).
+  "lsp": {
+    "tinymist": {
+      "settings": {
+        "typstExtraArgs": ["src/main.typ"],
+        "fontPaths": ["src/layout/fonts"]
+      }
+    }
+  },
   "languages": {
     "Typst": {
       "format_on_save": "on",
