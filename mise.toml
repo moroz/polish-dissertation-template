@@ -49,12 +49,12 @@ Get-ChildItem out -Force |
 description = "Show how the index patterns match the chapters (read-only)"
 run = "uv run --no-project scripts/chapters/index-report.py"
 
-# Formatting covers the layout and the entry point only: the chapters are
-# the author's text, to format (or not) by hand.
+# fmt reformats the chapters too, so it is the author's to run: AI agents
+# must not (see AGENTS.md). fmt:check looks at the layout files only.
 [tasks.fmt]
-description = "Format the Typst layout files at 80 columns"
-run = "typstyle -c 80 -i src/main.typ src/layout src/chapters/*.typ"
+description = "Format all Typst sources, chapters included, at 80 columns"
+run = "typstyle -c 80 --wrap-text=fill -i src/main.typ src/layout src/chapters/*.typ"
 
 [tasks."fmt:check"]
 description = "Check the Typst layout files are formatted (changes nothing)"
-run = "typstyle -c 80 --check src/main.typ src/layout"
+run = "typstyle -c 80 --wrap-text=fill --check src/main.typ src/layout"

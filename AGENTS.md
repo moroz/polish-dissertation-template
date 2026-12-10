@@ -38,7 +38,7 @@ Run project tasks from the repository root via `mise run`:
 - `mise run watch` — Recompile automatically while editing.
 - `mise run pages` — Render pages to PNG in `out/pages/`. Run and visually inspect the rendered images whenever changing typography, margins, tables, or figures.
 - `mise run clean` — Clear generated files in `out/`.
-- `mise run fmt` / `mise run fmt:check` — Format (or check) `src/main.typ` and `src/layout/` with typstyle at 80 columns. Never run typstyle on the chapters.
+- `mise run fmt:check` — Check that `src/main.typ` and `src/layout/` are formatted (typstyle, 80 columns, `--wrap-text=fill`). To format layout files, run `typstyle -c 80 --wrap-text=fill -i src/main.typ src/layout`. **Never run `mise run fmt`:** it also reformats the chapters, which is the author's step.
 - `mise run index-report` — Read-only report of how the patterns in `src/index.toml` match the chapters: hit counts, patterns that match nothing, and matches missed only because of case.
 
 ## Bibliography, Index and Chapter Commands

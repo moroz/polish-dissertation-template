@@ -1,6 +1,9 @@
 // Project settings for Zed. Typst files are formatted on save with the
 // typstyle pinned in mise.toml, at the same 80 columns as `mise run fmt`,
-// so the editor and the check task always agree.
+// so the editor and the check task always agree. --wrap-text=fill also
+// wraps prose; it breaks only at spaces, so the PDF does not change. (The
+// fill-sentence mode would break after 。 too, and Typst prints that as a
+// space.)
 {
   "languages": {
     "Typst": {
@@ -8,7 +11,7 @@
       "formatter": {
         "external": {
           "command": "mise",
-          "arguments": ["exec", "--", "typstyle", "-c", "80"]
+          "arguments": ["exec", "--", "typstyle", "-c", "80", "--wrap-text=fill"]
         }
       }
     }

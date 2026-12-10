@@ -19,8 +19,8 @@ Przy pierwszym budowaniu `mise run fonts` pobiera fonty Noto Serif CJK
 
 Inne zadania: `mise run watch` (kompilacja przy każdym zapisie),
 `mise run pages` (strony jako PNG w `out/pages/`), `mise run index-report`
-(jak wzorce indeksu pasują do tekstu), `mise run fmt` (formatowanie plików
-układu do 80 kolumn; rozdziałów nie dotyka), `mise run clean`.
+(jak wzorce indeksu pasują do tekstu), `mise run fmt` (formatowanie wszystkich
+plików, także rozdziałów, do 80 kolumn; wydruk się nie zmienia), `mise run clean`.
 
 ## Gdzie co jest
 
