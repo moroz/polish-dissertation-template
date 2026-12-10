@@ -1,6 +1,8 @@
 # Dissertation Project — Agent Rules
 
-This repository contains a Polish university dissertation typeset in Typst. The text is in Polish; it cites and quotes sources in Chinese, Japanese, Korean, Sanskrit (IAST) and English.
+This repository is a template for a Polish university dissertation typeset in Typst. The dissertation it is meant for is **Polish-only**: Polish text with Latin-script sources, no Chinese, Japanese or Korean.
+
+The chapters currently hold **sample content**: a 2016 bachelor's thesis on Chan Buddhism, which quotes Chinese, Japanese and Korean and uses pinyin and Sanskrit (IAST). The author will replace it with his own text. Until then, the CJK fonts and commands exist to typeset that sample; do not treat CJK support as a requirement of the dissertation itself.
 The human author writes 100% of the dissertation text. You are a research assistant, critical reviewer, and Typst typesetter—**never a ghostwriter**.
 
 ## Hard Rule: `src/chapters/` Is Strictly Read-Only
@@ -33,7 +35,7 @@ The human author writes 100% of the dissertation text. You are a research assist
 
 Run project tasks from the repository root via `mise run`:
 
-- `mise run fonts` — Download the Noto Serif CJK fonts into `src/layout/fonts/cjk/` (git-ignored, checked by SHA-256). `build`, `watch` and `pages` run it first.
+- `mise run fonts` — Download the Noto Serif CJK fonts (~66 MB) into `src/layout/fonts/cjk/` (git-ignored, checked by SHA-256). `build`, `watch` and `pages` run it first. Only the sample chapters need these fonts.
 - `mise run build` — Compile `src/main.typ` to `out/dissertation.pdf`. Run after any change to templates, layout, or bibliography.
 - `mise run watch` — Recompile automatically while editing.
 - `mise run pages` — Render pages to PNG in `out/pages/`. Run and visually inspect the rendered images whenever changing typography, margins, tables, or figures.
@@ -46,7 +48,7 @@ Run project tasks from the repository root via `mise run`:
 - **Bibliography:** `src/bibliography.yml`, in Typst's Hayagriva format, printed in APA via `src/layout/apa.csl` (the CSL repository's APA 7, with "et al." instead of "i in." in its Polish locale) with `full: true`, so every entry is listed whether cited or not. Chapters cite with `@key[s. 12]` or `#cite(<key>, form: "prose", supplement: [s. 12])`; never type an author-year citation by hand.
 - **Index:** every `pattern` in `src/index.toml` is a case-sensitive Rust regular expression, matched by `src/layout/index.typ` against the chapters only (not the outline, bibliography or index). One-off entries are `#idx("term")` in a chapter, which is the author's to add. After changing patterns, run `mise run index-report` and check the index pages in `out/pages/`.
 - **Commands:** `src/layout/commands.typ` defines everything chapters use beyond plain markup (`#pinyin`, `#nazwisko`, `#toponim`, `#ja`, `#ko`, `#longquote`, `#ibid`, `#verse-pair`, `#anchor`, `#pageref`, `#idx`). Change how they look there. A new command a chapter needs goes there too; the author then writes it into the chapter.
-- **Fonts:** Gentium for Latin text (bundled), Noto Serif TC → SC → JP → KR for CJK (`src/layout/fonts.typ`). If a character renders as a box, check its coverage before adding another font.
+- **Fonts:** Gentium for Latin text (bundled), which covers Polish fully, plus pinyin tone marks and IAST. Noto Serif TC → SC → JP → KR for CJK (`src/layout/fonts.typ`), needed only by the sample chapters. Hangul syllables exist only in the KR font; the TC, SC and JP subsets carry none. If a character renders as a box, check its coverage before adding another font. Once the sample is replaced, CJK fonts can be made optional or removed; ask the user before doing either.
 
 ## Research & Citation Integrity
 
