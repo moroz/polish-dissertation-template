@@ -2,24 +2,36 @@
 
 = Zakończenie
 
-_Sutra Platformy_ powstała w oparciu o nauki Heze Shenhui, który proklamował południową szkołę buddyzmu chan, dając początek pierwszej wielkiej schizmie w tej tradycji.
-Shenhui głosił, że prawowitym spadkobiercą przekazu chan był jego rzekomy mistrz, Dajian Huineng.
-Podjął szeroko zakrojoną akcję, skierowaną przeciwko swoim rywalom --- Północnej Szkole Yuquan Shenxiu oraz jego uczniów, Songshan Puji i Dazhi Yifu.
-W rezultacie jego działań przekaz Szkoły Północnej ostatecznie wygasł.
-Wedle obecnego stanu wiedzy nie sposób stwierdzić, kiedy dokładnie to nastąpiło, wiadomo jednak, że stopniowy upadek szkoły Shenxiu trwał dłużej, niż podawali historycy Szkoły Południowej, tacy jak Guifeng Zongmi.
+_Sutra Platformy_ powstała w oparciu o nauki Heze Shenhui, który proklamował
+południową szkołę buddyzmu chan, dając początek pierwszej wielkiej schizmie w
+tej tradycji. Shenhui głosił, że prawowitym spadkobiercą przekazu chan był jego
+rzekomy mistrz, Dajian Huineng. Podjął szeroko zakrojoną akcję, skierowaną
+przeciwko swoim rywalom --- Północnej Szkole Yuquan Shenxiu oraz jego uczniów,
+Songshan Puji i Dazhi Yifu. W rezultacie jego działań przekaz Szkoły Północnej
+ostatecznie wygasł. Wedle obecnego stanu wiedzy nie sposób stwierdzić, kiedy
+dokładnie to nastąpiło, wiadomo jednak, że stopniowy upadek szkoły Shenxiu trwał
+dłużej, niż podawali historycy Szkoły Południowej, tacy jak Guifeng Zongmi.
 // nie wiadomo, kiedy dokładnie wygasła Szkoła Północna
 
-Z biegiem lat Dajian Huineng stał się postacią półlegendarną, zaś do _Sutry Platformy_ dodano liczne elementy fantastyczne oraz nauki pochodzące z wielu różnych tradycji buddyzmu, szczególnie _Mahapradżniaparamita_ i _Tathāgathagarbha_.
-Tekst stanowił filozoficzny i ideologiczny manifest Szkoły Południowej.
-Najważniejszymi założeniami tekstu były: obecność w każdej czującej istocie natury buddy oraz możliwość osiągnięcia ostatecznego oświecenia poprzez krótkotrwały wgląd w naturę własnego umysłu.
-Stanowiły one podstawę nauk buddyzmu chan i zen w późniejszych stuleciach.
-W późniejszych stuleciach wiele szkół chan, w tym Caodong i Linji, nazywało siebie jego spadkobiercami.
-Chociaż nie ma dowodów na spotkania założycieli tych tradycji z Huinengiem, ich nauki przetrwały do dnia dzisiejszego, a wyznawcy do tej pory czczą Szóstego Patriarchę niemal na równi z Bodhidharmą.
+Z biegiem lat Dajian Huineng stał się postacią półlegendarną, zaś do _Sutry
+Platformy_ dodano liczne elementy fantastyczne oraz nauki pochodzące z wielu
+różnych tradycji buddyzmu, szczególnie _Mahapradżniaparamita_ i
+_Tathāgathagarbha_. Tekst stanowił filozoficzny i ideologiczny manifest Szkoły
+Południowej. Najważniejszymi założeniami tekstu były: obecność w każdej czującej
+istocie natury buddy oraz możliwość osiągnięcia ostatecznego oświecenia poprzez
+krótkotrwały wgląd w naturę własnego umysłu. Stanowiły one podstawę nauk
+buddyzmu chan i zen w późniejszych stuleciach. W późniejszych stuleciach wiele
+szkół chan, w tym Caodong i Linji, nazywało siebie jego spadkobiercami. Chociaż
+nie ma dowodów na spotkania założycieli tych tradycji z Huinengiem, ich nauki
+przetrwały do dnia dzisiejszego, a wyznawcy do tej pory czczą Szóstego
+Patriarchę niemal na równi z Bodhidharmą.
 
-W końcu XII w. japoński mnich Myōan Esai przeniósł nauki szkoły Huanglong do Japonii, dając początek szkole Rinzai buddyzmu zen.
-W XIII w. inny japoński mnich, imieniem Dōgen Zenji, odbył podróż do Chin, skąd powrócił z naukami szkoły Caodong.
-Pochodząca od niego linia przekazu znana jest pod nazwą Sōtō.
-W ten sposób _Sutra Platformy_ i kult Huinenga jako Szóstego Patriarchy Chan rozpowszechniły się poza terytorium Chin.
+W końcu XII w. japoński mnich Myōan Esai przeniósł nauki szkoły Huanglong do
+Japonii, dając początek szkole Rinzai buddyzmu zen. W XIII w. inny japoński
+mnich, imieniem Dōgen Zenji, odbył podróż do Chin, skąd powrócił z naukami
+szkoły Caodong. Pochodząca od niego linia przekazu znana jest pod nazwą Sōtō. W
+ten sposób _Sutra Platformy_ i kult Huinenga jako Szóstego Patriarchy Chan
+rozpowszechniły się poza terytorium Chin.
 
 /*
 McRae 1986: 5
